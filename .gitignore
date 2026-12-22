@@ -1,0 +1,15 @@
+# Caché de sesión MSAL (contiene tokens privados: NUNCA subir a Git)
+token_cache.bin
+
+# Variables de entorno locales con secretos
+.env
+
+# Caché y compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs y transferencias temporales incompletas
+*.log
+*.part
+*.tmp
