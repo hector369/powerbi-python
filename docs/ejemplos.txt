@@ -1,0 +1,33 @@
+Aquí tienes 2 ejemplos de diseño para un post de seguimiento en enero (con datos ilustrativos para que los adaptes a un caso real tuyo):
+
+Ejemplo 1: "Antes vs. Después" (Enfoque productividad / ahorro de tiempo)
+
+Ideal para: perfiles de BI, Finanzas y Operaciones.
+Visual recomendado: Carrusel de 2 imágenes o una sola captura dividida: izquierda = flujo manual viejo, derecha = captura real de la Adaptive Card verde en Teams.
+
+Cómo pasamos de revisar Power BI cada mañana "a ojo" a tener un pipeline que se audita solo en 3 minutos 👇
+
+Antes: ❌ Esperar a que terminara de copiarse el CSV en la carpeta compartida (y rezar para que no quedara a medias). ❌ Abrir Power BI Desktop o darle Refresh manual en el navegador. ❌ Descargarse un resumen para validar si los totales cuadraban antes de la junta de las 9:00 a.m.
+
+Hoy (con el Kit DataOps en Python + Windows Task Scheduler): ✅ 07:00 a.m. gestor_descargas.py copia el archivo de red de forma atómica (.part) sin bloquear a nadie. ✅ 07:01 a.m. actualiza_powerbi.py valida que el insumo sea del día, autentica sin ventanas (gracias al caché MSAL) y dispara el refresco en Power BI Service. ✅ 07:03 a.m. valida_data.py consulta el modelo en la nube vía DAX y cruza filas, llaves y sumatorias contra el CSV local. ✅ 07:04 a.m. Llega una tarjeta verde a Microsoft Teams confirmando: 125,400 filas · diferencia $0.00. (datos de ejemplo)
+
+Si no has visto el código, dejé el proyecto completo en GitHub (en el primer comentario 👇).
+
+#PowerBI #DataOps #Python #Automatizacion
+
+Ejemplo 2: "El error que te salva una junta" (Enfoque Data Quality / storytelling)
+
+Ideal para: máximo engagement (todo analista ha sufrido un dato cortado o desfasado antes de una reunión).
+Visual recomendado: Captura de la alerta Ámbar o Roja en Microsoft Teams (o un recorte de la salida de consola de valida_data.py mostrando la diferencia detectada).
+
+El peor error en BI no es que falle un script: es que el tablero diga "Actualizado" con datos incompletos.
+
+Un escenario clásico que automatizamos con el Kit DataOps: El sistema fuente dejó el CSV en la carpeta compartida, Power BI refrescó sin marcar error… pero faltaba un bloque de registros del corte.
+
+¿Qué hace orquestador_pipeline.py en ese caso? 1️⃣ actualiza_powerbi.py confirma primero que el archivo no sea de ayer y que no tenga menos de unos minutos modificándose. 2️⃣ Tras el refresco, valida_data.py lanza una consulta DAX (executeQueries) directo al modelo en la nube. 3️⃣ Compara automáticamente contra el CSV local: esquema, llaves, conteo de filas y sumatoria financiera (tolerancia < $0.01). 4️⃣ Si detecta una diferencia (por ejemplo, 320 filas menos o $14,500 de desfase), notificaciones_teams.py dispara una alerta en Teams antes de que alguien abra el reporte en la junta.
+
+Todo esto usando Power BI Pro estándar, sin Azure Functions ni licencias Premium.
+
+🔗 Link al repositorio paso a paso en el primer comentario. ¿Cómo validan ustedes hoy que sus tableros no tengan datos cortados?
+
+#DataQuality #PowerBI #Python #BusinessIntelligence #DataEngineering
